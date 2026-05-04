@@ -1,0 +1,16 @@
+{
+  "name": "crash-game",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "docker:up": "docker compose up",
+    "docker:down": "docker compose down",
+    "docker:prune": "docker compose down -v --rmi all --remove-orphans && docker volume prune -f"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
