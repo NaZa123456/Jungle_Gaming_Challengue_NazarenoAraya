@@ -1,0 +1,39 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider   = "prisma-client"
+  engineType = "client"
+  output     = "../src/generated/prisma"
+}
+
+model Round {
+  id         String    @id @default(uuid())
+  status     String    @default("betting")
+  crashPoint Float     @db.DoublePrecision
+  serverSeed String
+  publicSeed String
+  hash       String
+  createdAt  DateTime  @default(now())
+  startedAt  DateTime?
+  crashedAt  DateTime?
+  bets       Bet[]
+
+  @@map("rounds")
+}
+
+model Bet {
+  id        String   @id @default(uuid())
+  roundId   String
+  playerId  String
+  amount    BigInt
+  cashoutAt Float?
+  payout    BigInt?
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  round     Round    @relation(fields: [roundId], references: [id])
+
+  @@unique([roundId, playerId])
+  @@map("bets")
+}
